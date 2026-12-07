@@ -1,4 +1,4 @@
-import { LiveTable, ValidationError, sql } from "@elements/app";
+import { LiveTable, ValidationError, db } from "@elements/app";
 import { adminOrThrow } from "#app/shared/services/auth";
 
 export interface CannedReply {
@@ -25,7 +25,7 @@ export let cannedReplies: LiveTable<CannedReply> = new LiveTable<CannedReply>({
     adminOrThrow();
     let { title, body } = checked(item);
 
-    return sql<CannedReply>(`
+    return db.query<CannedReply>`
       insert into cannedReplies (
         id,
         title,
@@ -36,21 +36,21 @@ export let cannedReplies: LiveTable<CannedReply> = new LiveTable<CannedReply>({
         ${body}
       )
       returning *
-    `).firstOrThrow();
+    `.firstOrThrow();
   },
 
   update: (item) => {
     adminOrThrow();
     let { title, body } = checked(item);
 
-    return sql<CannedReply>(`
+    return db.query<CannedReply>`
       update cannedReplies
       set
         title = ${title},
         body = ${body}
       where id = ${item.id}
       returning *
-    `).firstOrThrow();
+    `.firstOrThrow();
   },
 
   delete: (item) => {

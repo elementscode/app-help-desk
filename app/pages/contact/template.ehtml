@@ -1,5 +1,5 @@
 import "./style.css";
-import { FieldErrors, ValidationError, email, sql, tx } from "@elements/app";
+import { FieldErrors, ValidationError, email, db } from "@elements/app";
 import { Brand } from "#app/shared/templates/brand";
 import { Button } from "@elements/ui/button";
 import { Card, CardContent } from "@elements/ui/card";
@@ -57,8 +57,8 @@ export function submitTicket(form: ContactForm): number {
     throw new ValidationError(errors);
   }
 
-  let ticket = tx(() => {
-    let t = sql<{ id: string; number: number }>(`
+  let ticket = db.tx(() => {
+    let t = db.query<{ id: string; number: number }>`
       insert into tickets (
         subject,
         customerName,
@@ -71,9 +71,9 @@ export function submitTicket(form: ContactForm): number {
       returning
         id,
         number
-    `).firstOrThrow();
+    `.firstOrThrow();
 
-    sql(`
+    db.query`
       insert into messages (
         ticketId,
         kind,
@@ -85,7 +85,7 @@ export function submitTicket(form: ContactForm): number {
         ${name.slice(0, 120)},
         ${message}
       )
-    `);
+    `;
 
     return t;
   });

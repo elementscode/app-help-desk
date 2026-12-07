@@ -1,4 +1,4 @@
-import { Channel, ForbiddenError, LiveTable, NotFoundError, ValidationError, sql, tx } from "@elements/app";
+import { Channel, ForbiddenError, LiveTable, NotFoundError, ValidationError, db } from "@elements/app";
 import { hostname } from "node:os";
 import { agentOrThrow } from "#app/shared/services/auth";
 import { PRIORITIES, Priority, STATUSES, Status } from "#app/shared/lib/sla";
@@ -82,7 +82,7 @@ export let tickets: LiveTable<Ticket> = new LiveTable<Ticket>({
     }
 
     // Assigning a new ticket opens it; solving stamps the time for reporting.
-    return sql<Ticket>(`
+    return db.query<Ticket>`
       update tickets
       set
         status = case
@@ -98,7 +98,7 @@ export let tickets: LiveTable<Ticket> = new LiveTable<Ticket>({
         end
       where id = ${item.id}
       returning *
-    `).firstOrThrow(new NotFoundError("ticket not found"));
+    `.firstOrThrow(new NotFoundError("ticket not found"));
   },
 
   delete: () => {
@@ -134,8 +134,8 @@ export function postMessage(item: Partial<Message>): Message {
     throw new ValidationError("write a message first");
   }
 
-  return tx(() => {
-    let message = sql<Message>(`
+  return db.tx(() => {
+    let message = db.query<Message>`
       insert into messages (
         id,
         ticketId,
@@ -152,11 +152,11 @@ export function postMessage(item: Partial<Message>): Message {
         ${body}
       )
       returning *
-    `).firstOrThrow();
+    `.firstOrThrow();
 
     if (message.kind === "reply") {
       // A reply waits on the customer, and an unowned ticket goes to whoever answered.
-      sql(`
+      db.query`
         update tickets
         set
           firstRepliedAt = coalesce(firstRepliedAt, now()),
@@ -164,7 +164,7 @@ export function postMessage(item: Partial<Message>): Message {
           assigneeId = coalesce(assigneeId, ${me.id}),
           lastMessageAt = now()
         where id = ${message.ticketId}
-      `);
+      `;
 
       new SendReplyJob({ messageId: message.id }).schedule();
     }
@@ -174,24 +174,24 @@ export function postMessage(item: Partial<Message>): Message {
 }
 
 function isAgent(userId: string): boolean {
-  return !sql(`
+  return !db.query`
     select 1
     from users
     where
       id = ${userId}
       and passwordHash is not null
-  `).empty();
+  `.empty();
 }
 
 export function listAgents(): Agent[] {
-  return sql<Agent>(`
+  return db.query<Agent>`
     select
       id,
       name
     from users
     where passwordHash is not null
     order by name
-  `).all();
+  `.all();
 }
 
 export const ticketPresence = new Channel<{ ticketId: string }>("ticketPresence");
@@ -199,7 +199,7 @@ export const ticketPresence = new Channel<{ ticketId: string }>("ticketPresence"
 export const ticketTyping = new Channel<TypingPing>("ticketTyping");
 
 export function listViewers(ticketId?: string): Viewer[] {
-  return sql<Viewer>(`
+  return db.query<Viewer>`
     select distinct on (ticketId, userId)
       ticketId,
       userId,
@@ -210,7 +210,7 @@ export function listViewers(ticketId?: string): Viewer[] {
       ticketId,
       userId,
       createdAt
-  `).all();
+  `.all();
 }
 
 /** @rpc */
@@ -228,7 +228,7 @@ export function allViewers(): Viewer[] {
 }
 
 export function joinTicket(listenerId: string, ticketId: string, userId: string, userName: string) {
-  sql(`
+  db.query`
     insert into ticketViewers (
       listenerId,
       ticketId,
@@ -243,25 +243,25 @@ export function joinTicket(listenerId: string, ticketId: string, userId: string,
       ${hostname()}
     )
     on conflict (listenerId) do nothing
-  `);
+  `;
 
   ticketPresence.notify({ ticketId });
 }
 
 export function leaveTicket(listenerId: string, ticketId: string) {
-  sql(`
+  db.query`
     delete from ticketViewers
     where listenerId = ${listenerId}
-  `);
+  `;
 
   ticketPresence.notify({ ticketId });
 }
 
 export function clearThisHost() {
-  sql(`
+  db.query`
     delete from ticketViewers
     where host = ${hostname()}
-  `);
+  `;
 }
 
 /** @rpc */

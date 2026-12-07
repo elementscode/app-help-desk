@@ -1,9 +1,9 @@
-import { session, sql } from "@elements/app";
+import { session, db } from "@elements/app";
 import { User, loginAs } from "#app/shared/services/auth";
 
 /** An active user. The hash is a placeholder; tests sign in through the session. */
 export function makeUser(name: string, role: "admin" | "agent" = "agent"): User {
-  return sql<User>(`
+  return db.query<User>`
     insert into users (
       email,
       name,
@@ -20,7 +20,7 @@ export function makeUser(name: string, role: "admin" | "agent" = "agent"): User 
       email,
       name,
       role
-  `).firstOrThrow();
+  `.firstOrThrow();
 }
 
 export function signInAs(user: User) {
@@ -28,7 +28,7 @@ export function signInAs(user: User) {
 }
 
 export function makeTicket(fields: { priority?: string; status?: string; assigneeId?: string | null } = {}): { id: string; number: number } {
-  return sql<{ id: string; number: number }>(`
+  return db.query<{ id: string; number: number }>`
     insert into tickets (
       subject,
       customerName,
@@ -47,7 +47,7 @@ export function makeTicket(fields: { priority?: string; status?: string; assigne
     returning
       id,
       number
-  `).firstOrThrow();
+  `.firstOrThrow();
 }
 
 export { session };

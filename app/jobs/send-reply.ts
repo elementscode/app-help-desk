@@ -1,4 +1,4 @@
-import { Job, email, sql } from "@elements/app";
+import { Job, email, db } from "@elements/app";
 import CustomerReplyEmail from "#app/emails/customer-reply";
 
 interface ReplyRow {
@@ -14,7 +14,7 @@ export class SendReplyJob extends Job<{ messageId: string }> {
   static maxAttempts = 5;
 
   run() {
-    let reply = sql<ReplyRow>(`
+    let reply = db.query<ReplyRow>`
       select
         m.body,
         m.authorName,
@@ -26,7 +26,7 @@ export class SendReplyJob extends Job<{ messageId: string }> {
       where
         m.id = ${this.fields.messageId}
         and m.kind = 'reply'
-    `).first();
+    `.first();
 
     if (!reply) {
       return;

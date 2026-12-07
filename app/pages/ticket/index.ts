@@ -1,4 +1,4 @@
-import { NotFoundError, Request, Response, redirect, sql } from "@elements/app";
+import { NotFoundError, Request, Response, redirect, db } from "@elements/app";
 import { currentUser } from "#app/shared/services/auth";
 import { cannedReplies } from "#app/shared/services/canned";
 import {
@@ -20,11 +20,11 @@ export default function route(req: Request, res: Response) {
     return;
   }
 
-  let found = sql<{ id: string }>(`
+  let found = db.query<{ id: string }>`
     select id
     from tickets
     where number = ${Number(req.params.number) || 0}
-  `).firstOrThrow(new NotFoundError("ticket not found"));
+  `.firstOrThrow(new NotFoundError("ticket not found"));
 
   let ticketId = found.id;
   let userId = me.id;

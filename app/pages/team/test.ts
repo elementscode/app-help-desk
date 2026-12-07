@@ -1,4 +1,4 @@
-import { test, assert, equal, sql, ForbiddenError, session } from "@elements/app";
+import { test, assert, equal, ForbiddenError, session, db } from "@elements/app";
 import { makeUser, signInAs } from "#app/shared/testing/fixtures";
 import { inviteAgent, revokeInvite } from "./services";
 import { acceptInvite } from "#app/pages/invite/template";
@@ -25,11 +25,11 @@ test("team", () => {
     let invited = members.find((m) => m.email === "jordan@test.dev")!;
     equal(invited.active, false);
 
-    let token = sql<{ inviteToken: string }>(`
+    let token = db.query<{ inviteToken: string }>`
       select inviteToken
       from users
       where id = ${invited.id}
-    `).firstOrThrow().inviteToken;
+    `.firstOrThrow().inviteToken;
 
     session.logout();
     acceptInvite(token, "Jordan Blake", "a-good-password");

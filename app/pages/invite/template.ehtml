@@ -1,5 +1,5 @@
 import "./style.css";
-import { AuthError, ValidationError, redirect, sql } from "@elements/app";
+import { AuthError, ValidationError, redirect, db } from "@elements/app";
 import { Brand } from "#app/shared/templates/brand";
 import { Alert } from "@elements/ui/alert";
 import { Button } from "@elements/ui/button";
@@ -28,7 +28,7 @@ export function acceptInvite(token: string, name: string, password: string) {
     throw new ValidationError(`Use at least ${MIN_PASSWORD} characters for the password.`);
   }
 
-  let user = sql<User>(`
+  let user = db.query<User>`
     update users
     set
       name = ${name.trim()},
@@ -43,7 +43,7 @@ export function acceptInvite(token: string, name: string, password: string) {
       email,
       name,
       role
-  `).firstOrThrow(new AuthError("This invite has already been used or was revoked."));
+  `.firstOrThrow(new AuthError("This invite has already been used or was revoked."));
 
   loginAs(user);
 }

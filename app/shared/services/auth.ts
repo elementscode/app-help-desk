@@ -1,4 +1,4 @@
-import { sql, session, AuthError, ForbiddenError } from "@elements/app";
+import { session, AuthError, ForbiddenError, db } from "@elements/app";
 
 export interface User {
   id: string;
@@ -22,7 +22,7 @@ export function currentUser(): User | undefined {
     return undefined;
   }
 
-  return sql<User>(`
+  return db.query<User>`
     select
       id,
       email,
@@ -32,7 +32,7 @@ export function currentUser(): User | undefined {
     where
       id = ${userId}
       and passwordHash is not null
-  `).first();
+  `.first();
 }
 
 export function agentOrThrow(): User {
@@ -69,7 +69,7 @@ export function signin(email: string, password: string) {
     throw new AuthError("enter your email and password");
   }
 
-  let user = sql<User>(`
+  let user = db.query<User>`
     select
       id,
       email,
@@ -79,7 +79,7 @@ export function signin(email: string, password: string) {
     where
       email = ${address}
       and passwordHash = crypt(${password}, passwordHash)
-  `).firstOrThrow(new AuthError("invalid email or password"));
+  `.firstOrThrow(new AuthError("invalid email or password"));
 
   loginAs(user);
 }

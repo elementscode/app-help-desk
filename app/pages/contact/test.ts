@@ -1,4 +1,4 @@
-import { test, assert, equal, sql, ValidationError } from "@elements/app";
+import { test, assert, equal, ValidationError, db } from "@elements/app";
 import { submitTicket } from "./template";
 
 test("contact form", () => {
@@ -10,7 +10,7 @@ test("contact form", () => {
       message: "The CSV export spins forever.",
     });
 
-    let t = sql<{ id: string; status: string; priority: string; customerEmail: string }>(`
+    let t = db.query<{ id: string; status: string; priority: string; customerEmail: string }>`
       select
         id,
         status,
@@ -18,18 +18,18 @@ test("contact form", () => {
         customerEmail
       from tickets
       where number = ${number}
-    `).firstOrThrow();
+    `.firstOrThrow();
     equal(t.status, "new");
     equal(t.priority, "normal");
     equal(t.customerEmail, "ada@example.com");
 
-    let m = sql<{ kind: string; body: string }>(`
+    let m = db.query<{ kind: string; body: string }>`
       select
         kind,
         body
       from messages
       where ticketId = ${t.id}
-    `).firstOrThrow();
+    `.firstOrThrow();
     equal(m.kind, "customer");
     equal(m.body, "The CSV export spins forever.");
   });

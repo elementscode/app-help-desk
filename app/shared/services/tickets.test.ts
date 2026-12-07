@@ -1,4 +1,4 @@
-import { test, assert, equal, sql, AuthError, ForbiddenError, ValidationError } from "@elements/app";
+import { test, assert, equal, AuthError, ForbiddenError, ValidationError, db } from "@elements/app";
 import { makeTicket, makeUser, signInAs } from "#app/shared/testing/fixtures";
 import { Ticket, messages, tickets } from "./tickets";
 
@@ -10,7 +10,7 @@ interface TicketRow {
 }
 
 function row(id: string): TicketRow {
-  return sql<TicketRow>(`
+  return db.query<TicketRow>`
     select
       status,
       assigneeId,
@@ -18,7 +18,7 @@ function row(id: string): TicketRow {
       solvedAt
     from tickets
     where id = ${id}
-  `).firstOrThrow();
+  `.firstOrThrow();
 }
 
 test("tickets", () => {
@@ -34,22 +34,22 @@ test("tickets", () => {
     equal(after.status, "pending");
     equal(after.assigneeId, sam.id);
 
-    let author = sql<{ id: string; authorName: string }>(`
+    let author = db.query<{ id: string; authorName: string }>`
       select
         id,
         authorName
       from messages
       where ticketId = ${t.id}
-    `).firstOrThrow();
+    `.firstOrThrow();
     equal(author.authorName, "Sam Rivera");
 
-    let jobs = sql<{ n: number }>(`
+    let jobs = db.query<{ n: number }>`
       select count(*)::int as n
       from elements.jobs
       where
         path like '%SendReplyJob%'
         and fields->>'messageId' = ${author.id}
-    `).firstOrThrow();
+    `.firstOrThrow();
     assert(jobs.n >= 1, "reply email job scheduled");
   });
 
@@ -108,11 +108,11 @@ test("tickets", () => {
     equal(assigned.status, "open");
     equal(assigned.assigneeId, priya.id);
 
-    let tags = sql<{ tags: string[] }>(`
+    let tags = db.query<{ tags: string[] }>`
       select tags
       from tickets
       where id = ${t.id}
-    `).firstOrThrow();
+    `.firstOrThrow();
     equal(tags.tags, ["billing", "late-fees"]);
 
     view.update({ ...(view.at(0) as Ticket), status: "solved" });

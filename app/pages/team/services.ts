@@ -1,4 +1,4 @@
-import { ValidationError, email, sql } from "@elements/app";
+import { ValidationError, email, db } from "@elements/app";
 import { adminOrThrow, isEmail, normalizeEmail } from "#app/shared/services/auth";
 import AgentInviteEmail from "#app/emails/agent-invite";
 
@@ -13,7 +13,7 @@ export interface TeamMember {
 }
 
 export function listTeam(): TeamMember[] {
-  return sql<TeamMember>(`
+  return db.query<TeamMember>`
     select
       u.id,
       u.email,
@@ -29,7 +29,7 @@ export function listTeam(): TeamMember[] {
       u.passwordHash is null,
       u.role,
       u.name
-  `).all();
+  `.all();
 }
 
 /** @rpc */
@@ -53,19 +53,19 @@ export function inviteAgent(address: string, name: string): TeamMember[] {
     throw new ValidationError("Enter a valid email address.");
   }
 
-  let active = !sql(`
+  let active = !db.query`
     select 1
     from users
     where
       email = ${to}
       and passwordHash is not null
-  `).empty();
+  `.empty();
 
   if (active) {
     throw new ValidationError("That person already has an account.");
   }
 
-  let invited = sql<{ inviteToken: string }>(`
+  let invited = db.query<{ inviteToken: string }>`
     insert into users (
       email,
       name,
@@ -85,7 +85,7 @@ export function inviteAgent(address: string, name: string): TeamMember[] {
       inviteToken = excluded.inviteToken,
       invitedAt = now()
     returning inviteToken
-  `).firstOrThrow();
+  `.firstOrThrow();
 
   email({
     to,
@@ -103,12 +103,12 @@ export function inviteAgent(address: string, name: string): TeamMember[] {
 export function revokeInvite(userId: string): TeamMember[] {
   adminOrThrow();
 
-  sql(`
+  db.query`
     delete from users
     where
       id = ${userId}
       and passwordHash is null
-  `);
+  `;
 
   return listTeam();
 }
