@@ -1,12 +1,10 @@
 ![A help desk with a live ticket queue, built by Claude Code on Elements: the shared ticket queue sorted by priority, with overdue badges, status pills, assignees, and the agents viewing each ticket.](https://elements.dev/demos/01a1140a-7e05-7a74-87f2-ca8732597a3f/poster?v=d027e8da369b)
 
-# A help desk with a live ticket queue, built by Claude Code on Elements
+# Build your own help desk
 
-> Replyhaven is a full-stack app built with Claude Code on Elements.
+This repo is a finished help desk, built by Claude Code on Elements. One command runs your own copy. Use the app as it is, or ask Claude Code for the changes you want.
 
-A live ticket queue with overdue badges, email replies, internal notes, canned replies, and who is viewing or typing on each ticket.
-
-Use this demo as inspiration, or as the starting point for your own app. Your agent creates a new app with this one as the scaffold, and you prompt it to add whatever features you want. The [demo page](https://elements.dev/demos/01a1140a-7e05-7a74-87f2-ca8732597a3f) has the prompt that built this app.
+A live ticket queue with overdue badges, email replies, internal notes, canned replies, and who is viewing or typing on each ticket. The [demo page](https://elements.dev/demos/01a1140a-7e05-7a74-87f2-ca8732597a3f) has the prompt that built this app. The source is MIT licensed.
 
 ## Run it on your machine
 
