@@ -1,18 +1,17 @@
 {
-  "base": "http://localhost:4140",
-  "out": "/Users/cmather/elements/projects/demos/_shots/help-desk",
-  "debugPort": 9440,
+  "base": "http://localhost:4000",
+  "out": ".github/screens",
   "steps": [
     {
       "goto": "/signin"
     },
     {
       "type": "input[name=email]",
-      "text": "maya@replyhaven.dev"
+      "text": "maya@example.com"
     },
     {
       "type": "input[name=password]",
-      "text": "replyhaven"
+      "text": "demo"
     },
     {
       "click": "button[type=submit]"

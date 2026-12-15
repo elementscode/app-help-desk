@@ -9,31 +9,31 @@ insert into users (
   acceptedAt
 ) values (
   '0192f000-0000-7000-8000-00000000a001',
-  'maya@replyhaven.dev',
+  'maya@example.com',
   'Maya Okafor',
   'admin',
-  crypt('replyhaven', genSalt('bf', 12)),
+  crypt('demo', genSalt('bf', 12)),
   now() - interval '90 days'
 ), (
   '0192f000-0000-7000-8000-00000000a002',
-  'sam@replyhaven.dev',
+  'sam@example.com',
   'Sam Rivera',
   'agent',
-  crypt('replyhaven', genSalt('bf', 12)),
+  crypt('demo', genSalt('bf', 12)),
   now() - interval '80 days'
 ), (
   '0192f000-0000-7000-8000-00000000a003',
-  'priya@replyhaven.dev',
+  'priya@example.com',
   'Priya Natarajan',
   'agent',
-  crypt('replyhaven', genSalt('bf', 12)),
+  crypt('demo', genSalt('bf', 12)),
   now() - interval '60 days'
 ), (
   '0192f000-0000-7000-8000-00000000a004',
-  'leo@replyhaven.dev',
+  'leo@example.com',
   'Leo Fischer',
   'agent',
-  crypt('replyhaven', genSalt('bf', 12)),
+  crypt('demo', genSalt('bf', 12)),
   now() - interval '30 days'
 );
 
