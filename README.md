@@ -1,89 +1,33 @@
-![A help desk with a live ticket queue, built by Claude Code on Elements: the shared ticket queue sorted by priority, with overdue badges, status pills, assignees, and the agents viewing each ticket.](https://elements.dev/demos/01a1140a-7e05-7a74-87f2-ca8732597a3f/poster?v=d027e8da369b)
+![Help Desk: Open tickets sorted by priority, with overdue badges, status, assignee and tag on each row.](.github/help-desk.png)
 
-# Build your own help desk
+# Help Desk
 
-This repo is a finished help desk, built by Claude Code on Elements. One command runs your own copy. Use the app as it is, or ask Claude Code for the changes you want.
+An open source help desk for a customer support team, with a ticket queue, replies and internal notes, canned replies and a dashboard of response times. Use the help desk as it is, or ask an AI agent such as Claude Code for each change your support team needs.
 
-A live ticket queue with overdue badges, email replies, internal notes, canned replies, and who is viewing or typing on each ticket. The [demo page](https://elements.dev/demos/01a1140a-7e05-7a74-87f2-ca8732597a3f) has the prompt that built this app. The source is MIT licensed.
+**[Run the help desk on your machine](https://elements.dev/apps/help-desk)**
 
-## Run it on your machine
+The app's code is open source and MIT licensed. You pay for the Elements tooling, and a free trial gets you started. Need help? Write to hello@elements.dev.
 
-Use a terminal or VS Code. Both end with your own copy of this app running.
+## Features
 
-### Terminal
+- **Ticket queue.** Tickets sort by priority, then by age. Tabs filter the queue to unassigned tickets, the agent's own tickets, and each status.
+- **Replies and notes.** An agent replies to the customer or writes an internal note that only the team sees. Each reply goes to the customer by email.
+- **Overdue badges.** A ticket that waits past the first reply target for its priority shows an overdue badge in the queue.
+- **Canned replies.** An agent saves answers and inserts one into a reply. The customer's first name and the agent's name fill in automatically.
+- **Dashboard.** Open tickets by status and priority, tickets solved this week for each agent, and the median first reply time for each priority.
+- **Contact form.** A customer writes to support through a public form, opens a ticket and receives a confirmation email with the ticket number.
 
-Paste this into a terminal. It installs Elements, creates your copy of this app and starts it.
+## Elements
 
-macOS and Linux:
+You continue building the help desk with your own AI agent and the Elements tooling.
 
-```bash
-curl -fsSL "https://elements.dev/install?create=replyhaven&scaffold=demo-replyhaven" | sh
-```
+Elements is a build server, full stack framework, Postgres database and deployment, engineered as one system. This help desk is built with these parts of Elements:
 
-Windows, in PowerShell:
+- **Live tables.** Tickets and messages change on every open queue and ticket page when an agent updates them.
+- **Channels.** A ticket page shows which agents are viewing it and who is typing a reply.
+- **Sign-in and sessions.** Admin and agent accounts, and the invite link that lets a new agent set a password.
+- **Jobs.** A background job emails each agent reply to the customer.
+- **Email.** The ticket confirmation, the reply to the customer and the invite to a new agent.
+- **RPC functions.** The browser calls server functions directly, such as the function that lists who is viewing a ticket.
 
-```powershell
-irm "https://elements.dev/install.ps1?create=replyhaven&scaffold=demo-replyhaven" | iex
-```
-
-If Elements is already installed:
-
-```bash
-elements create replyhaven -scaffold=elementscode/demo-replyhaven
-cd replyhaven
-elements start
-```
-
-### VS Code
-
-**1. Install Elements.** In VS Code, choose Terminal › New Terminal from the menu, paste the command for your system and press Enter.
-
-macOS and Linux:
-
-```bash
-curl -fsSL https://elements.dev/install | sh
-```
-
-Windows:
-
-```powershell
-irm https://elements.dev/install.ps1 | iex
-```
-
-**2. Create your copy of this app.** Still in VS Code, open the command palette (Shift+Command+P on a Mac, Ctrl+Shift+P on Windows and Linux), type `new app`, select **Elements: New App** and press Enter. Paste this into the name box and press Enter:
-
-```text
-replyhaven -scaffold=elementscode/demo-replyhaven
-```
-
-Your copy of this app opens in VS Code with a terminal and Claude Code on the left.
-
-**3. Start your app.** Paste this into that VS Code terminal and press Enter:
-
-```bash
-elements start
-```
-
-Your app opens in VS Code's browser.
-
-The [getting started guide](https://elements.dev/start) shows each step with screenshots. Need help? Write to hello@elements.dev.
-
-## How it's built
-
-Replyhaven needed a shared queue that reorders itself as tickets arrive, conversations that stay current in every open window, email both ways with customers, and a way for agents to see who else is on a ticket. Each of those is a part of Elements, so the agent spent its 16 minutes on the help desk itself.
-
-- **A live queue and conversations.** Tickets, messages and canned replies are LiveTables. A database trigger announces every change, so a new ticket from the contact form lands in each agent's queue, sorted by priority then age, and a reply appears in every open copy of the ticket.
-
-- **First reply targets.** Each priority has a target, from one hour for urgent to 24 for low. The queue counts down to each ticket's target, marks it overdue once the time passes, and the dashboard reports the median first reply and the share that met the target.
-
-- **Who is viewing and typing.** A presence channel records each open ticket page, which shows "Priya is also viewing this ticket" and an eye with avatars on the queue row. A typing channel carries "is writing a reply" between agents on the same ticket.
-
-- **Email both ways.** The public contact form opens a ticket and emails the customer a confirmation. An agent's reply schedules a background job that emails it to the customer, and internal notes stay with the agents.
-
-- **Server calls as function calls.** The contact form, invites and presence lookups call server functions straight from the page with `@rpc`, with types checked from the template to the database.
-
-- **Sessions and roles.** The admin invites agents by email and manages canned replies, and every server call checks the signed-in role with one shared guard. Migrations define the schema and seed one admin, three agents and 20 tickets with their conversations.
-
-## Why Elements
-
-Elements is an integrated full-stack app framework and a project server. The project server checks the agent's work as it builds: it type-checks the server and browser code, analyzes the program, applies migrations and runs the tests, then reports the results to the agent. A security mistake, such as calling a server-only function from the browser, is a compile error. The agent reads the report and fixes its own mistakes before it tells you a feature is done. The same checks run on every feature you ask for next.
+The build server checks the agent's work as the agent builds: it type checks the server and browser code, applies migrations and reports each error to the agent. A security mistake, such as calling a server-only function from the browser, is a compile error. The agent reads the report and fixes its own mistakes before it tells you a feature is done. The same checks run on every feature you ask for next.

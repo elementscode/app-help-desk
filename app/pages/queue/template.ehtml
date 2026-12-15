@@ -100,7 +100,7 @@ function statusVariant(status: string): BadgeVariant {
   setInterval(() => now.value = new Date(), 30_000);
 }}>
   <head>
-    <title>Queue · replyhaven</title>
+    <title>Queue · Help Desk</title>
     <meta name="description" content="The shared support queue.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>

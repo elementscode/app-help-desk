@@ -1,0 +1,86 @@
+{
+  "app": "replyhaven",
+  "slug": "help-desk",
+  "name": "Help Desk",
+  "kind": "help desk",
+  "lede": "An open source help desk for a customer support team, with a ticket queue, replies and internal notes, canned replies and a dashboard of response times. You customize the help desk with your AI agent as your support team's needs change.",
+  "features": [
+    {
+      "title": "Ticket queue",
+      "text": "Tickets sort by priority, then by age. Tabs filter the queue to unassigned tickets, the agent's own tickets, and each status."
+    },
+    {
+      "title": "Replies and notes",
+      "text": "An agent replies to the customer or writes an internal note that only the team sees. Each reply goes to the customer by email."
+    },
+    {
+      "title": "Overdue badges",
+      "text": "A ticket that waits past the first reply target for its priority shows an overdue badge in the queue."
+    },
+    {
+      "title": "Canned replies",
+      "text": "An agent saves answers and inserts one into a reply. The customer's first name and the agent's name fill in automatically."
+    },
+    {
+      "title": "Dashboard",
+      "text": "Open tickets by status and priority, tickets solved this week for each agent, and the median first reply time for each priority."
+    },
+    {
+      "title": "Contact form",
+      "text": "A customer writes to support through a public form, opens a ticket and receives a confirmation email with the ticket number."
+    }
+  ],
+  "shots": [
+    {
+      "key": "queue",
+      "label": "Queue",
+      "text": "Open tickets sorted by priority, with overdue badges, status, assignee and tag on each row."
+    },
+    {
+      "key": "ticket",
+      "label": "Ticket",
+      "text": "One ticket with the conversation, the reply box, and the status, priority, assignee and tags."
+    },
+    {
+      "key": "dashboard",
+      "label": "Dashboard",
+      "text": "Open tickets by status and priority, tickets solved for each agent, and first reply times against each target."
+    },
+    {
+      "key": "notes",
+      "label": "Internal notes",
+      "text": "A ticket where an agent left an internal note that the customer does not see."
+    }
+  ],
+  "requests": [
+    "Add a satisfaction rating link to the email an agent sends when a ticket is solved.",
+    "Close a pending ticket automatically when the customer has not replied in seven days.",
+    "Post a message to our Slack channel when a ticket becomes overdue."
+  ],
+  "parts": [
+    {
+      "title": "Live tables",
+      "text": "Tickets and messages change on every open queue and ticket page when an agent updates them."
+    },
+    {
+      "title": "Channels",
+      "text": "A ticket page shows which agents are viewing it and who is typing a reply."
+    },
+    {
+      "title": "Sign-in and sessions",
+      "text": "Admin and agent accounts, and the invite link that lets a new agent set a password."
+    },
+    {
+      "title": "Jobs",
+      "text": "A background job emails each agent reply to the customer."
+    },
+    {
+      "title": "Email",
+      "text": "The ticket confirmation, the reply to the customer and the invite to a new agent."
+    },
+    {
+      "title": "RPC functions",
+      "text": "The browser calls server functions directly, such as the function that lists who is viewing a ticket."
+    }
+  ]
+}

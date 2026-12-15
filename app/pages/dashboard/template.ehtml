@@ -70,7 +70,7 @@ function share(value: number | null): string {
   private now: { value: Date } = { value: new Date() },
 ) oninit={() => setInterval(() => now.value = new Date(), 60_000)}>
   <head>
-    <title>Dashboard · replyhaven</title>
+    <title>Dashboard · Help Desk</title>
     <meta name="description" content="How the support queue is doing.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>

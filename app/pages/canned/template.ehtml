@@ -70,7 +70,7 @@ function onDelete(replies: LiveView<CannedReply>, deleting: Deleting) {
   private deleting: Deleting = { open: false, reply: null },
 )>
   <head>
-    <title>Canned replies · replyhaven</title>
+    <title>Canned replies · Help Desk</title>
     <meta name="description" content="Saved replies agents insert into tickets.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>

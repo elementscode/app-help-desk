@@ -89,7 +89,7 @@ export function inviteAgent(address: string, name: string): TeamMember[] {
 
   email({
     to,
-    subject: `${admin.name} invited you to the replyhaven help desk`,
+    subject: `${admin.name} invited you to the Help Desk`,
     body: new AgentInviteEmail({
       inviterName: admin.name,
       inviteUrl: `/invite/${invited.inviteToken}`,

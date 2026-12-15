@@ -19,7 +19,7 @@ import "./style.css";
       <blockquote>{body}</blockquote>
 
       <div class="email-footer">
-        <p>replyhaven support · Reply to this email to add details.</p>
+        <p>Help Desk support · Reply to this email to add details.</p>
       </div>
     </div>
   </body>

@@ -200,7 +200,7 @@ function kindLabel(m: Message): string {
   setInterval(() => now.value = new Date(), 30_000);
 }}>
   <head>
-    <title>#{current(ticket).number} {current(ticket).subject} · replyhaven</title>
+    <title>#{current(ticket).number} {current(ticket).subject} · Help Desk</title>
     <meta name="description" content="A support ticket.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>

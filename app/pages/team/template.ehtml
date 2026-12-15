@@ -55,7 +55,7 @@ function onRevoke(member: TeamMember, list: { members: TeamMember[] }) {
   },
 )>
   <head>
-    <title>Team · replyhaven</title>
+    <title>Team · Help Desk</title>
     <meta name="description" content="Invite and manage agents.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
@@ -72,7 +72,7 @@ function onRevoke(member: TeamMember, list: { members: TeamMember[] }) {
             <form class="stack" onsubmit={() => onInvite(form, list)}>
               <div class="invite-form">
                 <Field label="Email" reserveError={false}>
-                  <Input type="email" value={form.email} placeholder="new.agent@replyhaven.dev" required attrs={{ autocapitalize: "none", spellcheck: "false" }} />
+                  <Input type="email" value={form.email} placeholder="new.agent@example.com" required attrs={{ autocapitalize: "none", spellcheck: "false" }} />
                 </Field>
                 <Field reserveError={false}>
                   <FieldLabel>Name <span class="hint">(optional)</span></FieldLabel>

@@ -1,0 +1,60 @@
+{
+  "base": "http://localhost:4140",
+  "out": "/Users/cmather/elements/projects/demos/_shots/help-desk",
+  "debugPort": 9440,
+  "steps": [
+    {
+      "goto": "/signin"
+    },
+    {
+      "type": "input[name=email]",
+      "text": "maya@replyhaven.dev"
+    },
+    {
+      "type": "input[name=password]",
+      "text": "replyhaven"
+    },
+    {
+      "click": "button[type=submit]"
+    },
+    {
+      "wait": 3500
+    },
+    {
+      "goto": "/"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "shot": "queue"
+    },
+    {
+      "goto": "/tickets/1017"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "shot": "ticket"
+    },
+    {
+      "goto": "/dashboard"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "shot": "dashboard"
+    },
+    {
+      "goto": "/tickets/1008"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "shot": "notes"
+    }
+  ]
+}
